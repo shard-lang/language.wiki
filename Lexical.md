@@ -32,3 +32,107 @@ Line comment starts with `//` sequence and anything following this sequence is i
 Comment starts with `/*` and ends with `*/`. Anything between is taken as a comment. Any `/*` inside block is ignored and comment ends when first `*/` is found.
 
 ```
+/* block /* block */ end */
+                    ^
+                    not a comment
+```
+
+## Documentation comment
+SUPPORT???
+
+# Identifier
+Any sequence of characters which match following rules is an identifier.
+ 1. Starts with alpha character (`a` - `z`, `A` - `Z`) or `_`.
+ 2. Contains alphanumeric character (`a` - `z`, `A` - `Z`, `0` - `9`) or `_`.
+
+# Literal
+Literals are special tokens which represents a immutable value.
+
+## Integer literal
+
+
+## Floating point literal
+
+
+## Character literal
+
+
+## String literal
+
+# Punctuator
+Sequence of characters with special meaning. Any character not mentioned here means invalid source code. The lexer always try to extract character if is possible to create a token. So for `&&` it create a `&&` token instead of two `&` tokens.
+
+* `[`
+* `]`
+* `(`
+* `)`
+* `{`
+* `}`
+* `.`
+* `&`
+* `&=`
+* `&&`
+* `&&=`
+* `*`
+* `*=`
+* `+`
+* `++`
+* `+=`
+* `-`
+* `--`
+* `-=`
+* `~`
+* `!`
+* `!=`
+* `/`
+* `/=`
+* `%`
+* `%=`
+* `<`
+* `<<`
+* `<=`
+* `<<=`
+* `>`
+* `>>`
+* `>=`
+* `>==`
+* `^`
+* `^=`
+* `|`
+* `||`
+* `|=`
+* `||=`
+* `?`
+* `:`
+* `;`
+* `=`
+* `==`
+* `,`
+
+# Keyword
+Keywords are identifiers with special meaning. They cannot be used as user symbol name.
+* `class`
+* `public`
+* `protected`
+* `private`
+* `var`
+* `auto`
+* `int`
+* `char`
+* `bool`
+* `float`
+* `string`
+* `null`
+* `true`
+* `false`
+* `if`
+* `else`
+* `do`
+* `while`
+* `for`
+* `try`
+* `catch`
+* `throw`
+* `array`
+* `map`
+* `tuple`
