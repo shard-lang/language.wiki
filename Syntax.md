@@ -1,12 +1,12 @@
 
 # Literals
-Literals are special immutable values. Any operation which might change the literal value means an error (e.g. `5++`.
+Literals are special immutable values. Any operation which might change the literal value means an error (e.g. `5++`).
 
 ## Null literal
 Null literal is represented by `null` keyword. It's used to specify the variable have not specified value.
 
 ## Boolean literal
-Two keywords `true` and `false` is used to specify `bool` variable value. They are `bool` type so `auto v = true;`  yields `bool` type for `v` variable.
+Two keywords `true` and `false` is used to specify boolean variable value.
 
 ## Integer literal
 
