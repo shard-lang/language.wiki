@@ -117,11 +117,6 @@ Keywords are identifiers with special meaning. They cannot be used as user symbo
 * `private`
 * `var`
 * `auto`
-* `int`
-* `char`
-* `bool`
-* `float`
-* `string`
 * `null`
 * `true`
 * `false`
@@ -133,6 +128,3 @@ Keywords are identifiers with special meaning. They cannot be used as user symbo
 * `try`
 * `catch`
 * `throw`
-* `array`
-* `map`
-* `tuple`
