@@ -6,7 +6,7 @@ Literals are special immutable values. Any operation which might change the lite
 Null literal is represented by `null` keyword. It's used to specify the variable have not specified value. Cannot be used in typeless context (type deduction fails).
 
 ## Boolean literal
-Two keywords `true` and `false` is used to specify boolean variable value. Implicitly convertible to `Bool` type and type deduction yields `Bool` type (e.g. `auto value = true; // type == Bool`).
+Two keywords `true` and `false` is used to specify boolean variable value. Implicitly convertible to `Bool` type and type deduction yields `Bool` type (e.g. `auto value = true; // Bool`).
 
 ## Integer literal
 
@@ -25,6 +25,13 @@ Literal represented by char literal lexical element. Implicitly convertible to `
 Literal represented by string literal lexical element. Implicitly convertible to `String` type and type deduction yields `String` type.
 
 ## Array literal
+
+A sequence of literals of the same type separated by comma `,` (`U+002C`) character and surrounded by square brace characters `[`, `]`. Type deduction yields type `Array<T>` where `T` is literals type. In constant context it yields type `Array<T, N>` where `T` is same as before and `N` is number of elements.
+
+```c++
+      auto arr1 = [1, 2, 3, 4, 5]; // Array<int>
+const auto arr2 = [1, 2, 3, 4, 5]; // Array<int, 5>
+```
 
 ## Map literal
 
