@@ -110,10 +110,6 @@ Sequence of characters with special meaning. Any character not mentioned here me
 
 # Keyword
 Keywords are identifiers with special meaning. They cannot be used as user symbol name.
-* `class`
-* `public`
-* `protected`
-* `private`
 * `var`
 * `auto`
 * `null`
@@ -124,6 +120,3 @@ Keywords are identifiers with special meaning. They cannot be used as user symbo
 * `do`
 * `while`
 * `for`
-* `try`
-* `catch`
-* `throw`
