@@ -62,6 +62,18 @@ const auto arr2 = [1, 2, 3, 4, 5]; // Array<int, 5>
 
 ## Variable declaration
 
+Declare a variable with given name for current scope. Symbol name (identifier) must be unique within declaration scope. It can be same as another symbol in parent scope but it hides the parent symbol.
+
+The variable must have specified type and optionally initial value. Type name can be replaced by `var` keyword. In this case the variable can store any value. Case with `auto` keyword requires initializer and variable type is deduced from result of the initializer expression.
+
+Specifier `const` makes variable immutable.
+
+```
+[ 'const' ] typename identifier [ '=' expression ] ';'
+[ 'const' ] 'var' identifier [ '=' expression ] ';'
+[ 'const' ] 'auto' identifier '=' expression ';'
+```
+
 ## Function declaration
 
 ## Class declaration
