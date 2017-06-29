@@ -26,11 +26,10 @@ Literal represented by string literal lexical element. Implicitly convertible to
 
 ## Array literal
 
-A sequence of literals of the same type separated by comma `,` (`U+002C`) character and surrounded by square brace characters `[`, `]`. Type deduction yields type `Array<T>` where `T` is literals type. In constant context it yields type `Array<T, N>` where `T` is same as before and `N` is number of elements.
+A sequence of literals of the same type separated by comma `,` (`U+002C`) character and surrounded by square brace characters `[`, `]`. Type deduction yields type `Array<T>` where `T` is literals type.
 
 ```c++
       auto arr1 = [1, 2, 3, 4, 5]; // Array<int>
-const auto arr2 = [1, 2, 3, 4, 5]; // Array<int, 5>
 ```
 
 ## Map literal
@@ -51,6 +50,11 @@ const auto arr2 = [1, 2, 3, 4, 5]; // Array<int, 5>
 ## Expr statement
 ## Declaration statement
 ## Compound statement
+
+```
+
+This kind of statement creates a new scope
+
 ## If statement
 ## While loop
 ## Do-while loop
