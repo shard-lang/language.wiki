@@ -51,16 +51,46 @@ A sequence of literals of the same type separated by comma `,` (`U+002C`) charac
 ## Declaration statement
 ## Compound statement
 
-```
-
-This kind of statement creates a new scope
+This kind of statement creates a new scope for statements. It begins with `{` character and ends with `}` character.
 
 ## If statement
+
+Statement for branching. It consists condition expression (boolean), statement which is evaluated in case when condition expression is evaluated to `true` and optional else statement evaluated in case of `false` condition.
+
 ## While loop
+
 ## Do-while loop
+
 ## For loop
+
 ## Switch statement
+
+A selection statement which perform a value matching against multiple values. It's equivalent to multiple if statements. Single `case` is equivalent to single `if` and `default` is the last else branch.
+
+```
+switch_statement:
+  'switch' '(' expression ')' '{' case_statement_list '}'
+
+case_statement_list:
+  case_statement
+  case_statement_list case_statement
+
+case_statement:
+    'case' expression ':'
+    'case' expression ':' statement_list
+    'default' ':'
+    'default' ':' statement_list
+```
+
 ## Return statement
+
+Statement which allows to leave function and return optional result. The result value is result of the evaluated expression. The return value type must match the evaluated expression type.
+When no expression is provided there is no return value and return type is `Void`.
+
+```
+return_statement:
+  'return' [ expression ] ';'
+```
 
 # Declarations
 
@@ -73,9 +103,10 @@ The variable must have specified type and optionally initial value. Type name ca
 Specifier `const` makes variable immutable.
 
 ```
-[ 'const' ] typename identifier [ '=' expression ] ';'
-[ 'const' ] 'var' identifier [ '=' expression ] ';'
-[ 'const' ] 'auto' identifier '=' expression ';'
+variable_declaration:
+  typename identifier [ '=' expression ] ';'
+  'var' identifier [ '=' expression ] ';'
+  'auto' identifier '=' expression ';'
 ```
 
 ## Function declaration
