@@ -124,16 +124,3 @@ Sequence of characters with special meaning. Any character not mentioned here me
 * `=`
 * `==`
 * `,`
-
-# Keyword
-Keywords are identifiers with special meaning. They cannot be used as user symbol name.
-* `var`
-* `auto`
-* `null`
-* `true`
-* `false`
-* `if`
-* `else`
-* `do`
-* `while`
-* `for`
