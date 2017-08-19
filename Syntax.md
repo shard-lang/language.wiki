@@ -94,23 +94,62 @@ return_statement:
 
 # Declarations
 
+All declarations have common structure where it begins with identifier (keyword). This identifier specifies type of the following declaration.
+
+```
+identifier ...
+```
+
 ## Variable declaration
 
 Declare a variable with given name for current scope. Symbol name (identifier) must be unique within declaration scope. It can be same as another symbol in parent scope but it hides the parent symbol.
 
-The variable must have specified type and optionally initial value. Type name can be replaced by `var` keyword. In this case the variable can store any value. Case with `auto` keyword requires initializer and variable type is deduced from result of the initializer expression.
-
-Specifier `const` makes variable immutable.
+The variable must have specified type and optionally initial value. Type name can be replaced by `auto` keyword but it requires initializer and variable type is deduced from result of the initializer expression.
 
 ```
 variable_declaration:
-  typename identifier [ '=' expression ] ';'
-  'var' identifier [ '=' expression ] ';'
-  'auto' identifier '=' expression ';'
+  'var' typename identifier [ '=' expression ] ';'
+  'var' 'auto' identifier '=' expression ';'
+```
+
+## Constant declaration
+
+Declare a constant with given name for current scope. Symbol name (identifier) must be unique within declaration scope. It can be same as another symbol in parent scope but it hides the parent symbol.
+
+The constant must have specified type. Type name can be replaced by `auto` keyword when the type is deduced from result of the initializer expression.
+
+Constant value is immutable so there is no way to change it's value.
+
+```
+constant_declaration:
+  'const' typename identifier '=' expression ';'
+  'const' 'auto' identifier '=' expression ';'
 ```
 
 ## Function declaration
 
-## Class declaration
+Declares a function available under given symbol name (identifier). It's possible to declare another function with same name but it must have different list of parameter types (function overloading).
 
-## Namespace declaration
+Function must always return some value according to the return type using return statement. Only exception is special return type 'void' in which case the function doesn't return anything - the return statement still can be used without expression to left the function execution.
+
+It's possible to leave function body execution early using return statement.
+
+```
+function_declaration:
+  'function' typename identifier parameters function_body
+  'function' 'void' identifier parameters function_body
+
+parameters:
+  '(' ')'
+  '(' parameter_list ')'
+
+parameter_list:
+  parameter
+  parameter_list ',' parameter
+
+parameter:
+  typename identifier
+
+function_body:
+  compound_statement
+```
