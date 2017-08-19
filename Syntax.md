@@ -47,21 +47,66 @@ A sequence of literals of the same type separated by comma `,` (`U+002C`) charac
 ## Subscript
 
 # Statements
+
 ## Expr statement
+Expression statements consists an expression.
+
+```
+expression_statement:
+  expression
+```
+
 ## Declaration statement
+Declaration statements consists a declaration.
+
+```
+declaration_statement:
+  declaration
+```
+
 ## Compound statement
 
 This kind of statement creates a new scope for statements. It begins with `{` character and ends with `}` character.
+
+```
+compound_statement:
+  '{' '}'
+  '{' statement_list '}'
+
+statement_list:
+  statement
+  statement_list statement
+```
 
 ## If statement
 
 Statement for branching. It consists condition expression (boolean), statement which is evaluated in case when condition expression is evaluated to `true` and optional else statement evaluated in case of `false` condition.
 
+```
+if_statement:
+  'if' '(' expression ')' statement [ 'else' statement ]
+```
+
+## For loop
+
+```
+for_statement:
+  'for' '(' variable_declaration expression ';' expression ')' statement
+```
+
 ## While loop
+
+```
+while_statement:
+  'while' '(' expression ')' statement
+```
 
 ## Do-while loop
 
-## For loop
+```
+do_while_statement:
+  'do' statement 'while' '(' expression ')' ';'
+```
 
 ## Switch statement
 
