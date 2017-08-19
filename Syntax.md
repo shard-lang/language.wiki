@@ -136,8 +136,11 @@ It's possible to leave function body execution early using return statement.
 
 ```
 function_declaration:
-  'function' typename identifier parameters function_body
-  'function' 'void' identifier parameters function_body
+  'function' return_type identifier parameters function_body
+
+return_type:
+  typename
+  'void'
 
 parameters:
   '(' ')'
