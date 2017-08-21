@@ -39,12 +39,65 @@ A sequence of literals of the same type separated by comma `,` (`U+002C`) charac
 # Expressions
 
 ## Binary
+
+Expression which consists 2 other expressions and operator which will be applied to the expressions.
+
+```
+binary_expression:
+  expression binary_operator expression
+```
+
 ## Unary
+
+Expression which consists an expression and operator which will be applied to the expression.
+
+```
+unary_expression:
+  unary_operator expression
+```
+
 ## Ternary
+
+```
+ternary_expression:
+  expression '?' expression ':' expression
+```
+
 ## Paren
+
+```
+paren_expression:
+  '(' expression ')'
+```
+
 ## FunctionCall
+
+```
+function_call_expression:
+  expression '(' expression_list ')'
+
+expression_list:
+  expression
+  expression_list ',' expression
+```
+
 ## MemberAccess
+
+```
+member_access_expression:
+  expression '.' identifier
+```
+
 ## Subscript
+
+```
+subscript_expression:
+  expression '[' expression_list ']'
+
+expression_list:
+  expression
+  expression_list ',' expression
+```
 
 # Statements
 
