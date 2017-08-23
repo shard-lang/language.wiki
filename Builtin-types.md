@@ -16,3 +16,7 @@ Character type.
 ## String
 
 String type.
+
+## Any
+
+Any type.
