@@ -58,6 +58,7 @@ Sequence of characters which can represent a integer number. All leading `0` aft
 
 ## Floating point literal
 
+Sequence of characters which can represent a floating point number. It musts starts with a sequence of decimal digits (`0` - `9`) followed by comma (`.`) and then another sequence of decimal digits (`0` - `9`). Can be followed by `e` or `E` and another sequence of decimal digits (`0` - `9`) optionaly prefixed by sign character (`+` or `-`).
 
 ## Character literal
 

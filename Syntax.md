@@ -24,7 +24,7 @@ Literal represented by char literal lexical element. Implicitly convertible to `
 
 Literal represented by string literal lexical element. Implicitly convertible to `String` type and type deduction yields `String` type.
 
-## Array literal
+## (WIP) Array literal
 
 A sequence of literals of the same type separated by comma `,` (`U+002C`) character and surrounded by square brace characters `[`, `]`. Type deduction yields type `Array<T>` where `T` is literals type.
 
@@ -32,20 +32,28 @@ A sequence of literals of the same type separated by comma `,` (`U+002C`) charac
       auto arr1 = [1, 2, 3, 4, 5]; // Array<int>
 ```
 
-## Map literal
+## (WIP) Map literal
 
-## Tuple literal
+## (WIP) Tuple literal
 
 # Expressions
 
+The language support following types of expressions. Expression evaluation can yield a value of specified type, a reference to value or nothing. Some expression types might require sub-expressions which yields specific types.
+
+TODO: evaluation priority
+
 ## Binary
 
-Expression which consists 2 other expressions and operator which will be applied to the expressions.
+Expression which consists 2 other expressions and operator which will be applied to the expressions. Required types of expression are dependent on operator itself.
 
 ```
 binary_expression:
   expression binary_operator expression
 ```
+
+### (WIP) Operators
+
+TODO
 
 ## Unary
 
@@ -56,7 +64,13 @@ unary_expression:
   unary_operator expression
 ```
 
+### (WIP) Operators
+
+TODO
+
 ## Ternary
+
+Ternary operator yields value from one of given expression according to the given boolean expression.
 
 ```
 ternary_expression:
@@ -65,6 +79,8 @@ ternary_expression:
 
 ## Paren
 
+Expression for priority evaluation. Yields the same type of the inner expression.
+
 ```
 paren_expression:
   '(' expression ')'
@@ -72,23 +88,26 @@ paren_expression:
 
 ## FunctionCall
 
+Performs a function call. The first expression must yield an identifier which can be used to select a function to call. The argument expressions must yield types according to the type expected by the called function.
+
 ```
 function_call_expression:
+  expression '(' ')'
   expression '(' expression_list ')'
 
 expression_list:
   expression
-  expression_list ',' expression
+  expression ',' expression_list
 ```
 
-## MemberAccess
+## (WIP) MemberAccess
 
 ```
 member_access_expression:
   expression '.' identifier
 ```
 
-## Subscript
+## (WIP) Subscript
 
 ```
 subscript_expression:
@@ -102,14 +121,16 @@ expression_list:
 # Statements
 
 ## Expr statement
+
 Expression statements consists an expression.
 
 ```
 expression_statement:
-  expression
+  expression ';'
 ```
 
 ## Declaration statement
+
 Declaration statements consists a declaration.
 
 ```
@@ -119,7 +140,7 @@ declaration_statement:
 
 ## Compound statement
 
-This kind of statement creates a new scope for statements. It begins with `{` character and ends with `}` character.
+This kind of statement creates a new scope for statements.
 
 ```
 compound_statement:
@@ -165,6 +186,8 @@ do_while_statement:
 
 A selection statement which perform a value matching against multiple values. It's equivalent to multiple if statements. Single `case` is equivalent to single `if` and `default` is the last else branch.
 
+TODO: fallthrough
+
 ```
 switch_statement:
   'switch' '(' expression ')' '{' case_statement_list '}'
@@ -188,6 +211,24 @@ When no expression is provided there is no return value and return type is `Void
 ```
 return_statement:
   'return' [ expression ] ';'
+```
+
+## Break statement
+
+Statement usable in loops (for, while, do-while) or switch-case statement. It can be used to leave current scope so in case of loops it leave the loop (no more iterations) and in case of switch-case it leaves whole switch statement.
+
+```
+break_statement:
+  'break' ';'
+```
+
+## Continue statement
+
+The continue statement is only usable inside a loop (for, while, do-while). It starts a new loop iteration.
+
+```
+continue_statement:
+  'continue' ';'
 ```
 
 # Declarations
@@ -254,3 +295,5 @@ parameter:
 function_body:
   compound_statement
 ```
+
+TODO: return type deduction via 'auto'?
