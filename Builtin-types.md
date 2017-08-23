@@ -20,3 +20,7 @@ String type.
 ## Any
 
 Any type.
+
+## (WIP) Array
+
+Array type.
