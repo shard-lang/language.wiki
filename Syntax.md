@@ -29,12 +29,26 @@ Literal represented by string literal lexical element. Implicitly convertible to
 A sequence of literals of the same type separated by comma `,` (`U+002C`) character and surrounded by square brace characters `[`, `]`. Type deduction yields type `Array<T>` where `T` is literals type.
 
 ```c++
-      auto arr1 = [1, 2, 3, 4, 5]; // Array<int>
+      var auto arr1 = [1, 2, 3, 4, 5]; // Array<int>
 ```
 
 ## (WIP) Map literal
 
 ## (WIP) Tuple literal
+
+# Specifiers
+
+## Access specifiers
+
+The access specified allows to restrict access to defined symbol. Specifier `public` allows to anyone access the symbol. The `private` restricts access to the symbol only to scope and subscopes where the symbol is declared.
+
+The access specifiers cannot be used within function body.
+
+```
+access_specifiers:
+  'public'
+  'private'
+```
 
 # Expressions
 
@@ -66,7 +80,9 @@ unary_expression:
 
 ### (WIP) Operators
 
-TODO
+ - Plus operator `+`.
+ - Minus operator `-`.
+ - Not operator `!`.
 
 ## Ternary
 
@@ -236,7 +252,7 @@ continue_statement:
 All declarations have common structure where it begins with identifier (keyword). This identifier specifies type of the following declaration.
 
 ```
-identifier ...
+[ access_specifiers ] identifier ...
 ```
 
 ## Variable declaration
@@ -247,8 +263,12 @@ The variable must have specified type and optionally initial value. Type name ca
 
 ```
 variable_declaration:
-  'var' typename identifier [ '=' expression ] ';'
-  'var' 'auto' identifier '=' expression ';'
+  [ access_specifiers ] 'variable' variable_type identifier [ '=' expression ] ';'
+  [ access_specifiers ] 'var' variable_type identifier [ '=' expression ] ';'
+
+variable_type:
+  typename
+  'auto'
 ```
 
 ## Constant declaration
@@ -261,25 +281,43 @@ Constant value is immutable so there is no way to change it's value.
 
 ```
 constant_declaration:
-  'const' typename identifier '=' expression ';'
-  'const' 'auto' identifier '=' expression ';'
+  [ access_specifiers ] 'constant' constant_type identifier '=' expression ';'
+  [ access_specifiers ] 'const' constant_type identifier '=' expression ';'
+
+constant_type:
+  typename
+  'auto'
+```
+
+## (WIP) Reference declaration
+
+```
+reference_declaration:
+  [ access_specifiers ] 'reference' reference_type identifier '=' expression ';'
+  [ access_specifiers ] 'ref' reference_type identifier '=' expression ';'
+
+reference_type:
+  typename
+  'auto'
 ```
 
 ## Function declaration
 
 Declares a function available under given symbol name (identifier). It's possible to declare another function with same name but it must have different list of parameter types (function overloading).
 
-Function must always return some value according to the return type using return statement. Only exception is special return type 'void' in which case the function doesn't return anything - the return statement still can be used without expression to left the function execution.
+Function must always return some value according to the return type using return statement. Only exception is special return type `void` in which case the function doesn't return anything - the return statement still can be used without expression to left the function execution. The `auto` return type represents automatic return type deduction when the return type is deduced from return statements within function body - all return statements must return same type otherwise it means an error.
 
 It's possible to leave function body execution early using return statement.
 
 ```
 function_declaration:
-  'function' return_type identifier parameters function_body
+  [ access_specifiers ] 'function' return_type identifier parameters function_body
+  [ access_specifiers ] 'func' return_type identifier parameters function_body
 
 return_type:
   typename
   'void'
+  'auto'
 
 parameters:
   '(' ')'
@@ -295,5 +333,3 @@ parameter:
 function_body:
   compound_statement
 ```
-
-TODO: return type deduction via 'auto'?

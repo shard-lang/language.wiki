@@ -1,8 +1,8 @@
 Keywords are identifiers with special meaning which is important during syntactic analysis.
 
-* `var` - Variable declaration.
-* `const` - Constant declaration.
-* `function` - Function declaration.
+* `variable`, `var` - Variable declaration.
+* `constant`, `const` - Constant declaration.
+* `function`, `func` - Function declaration.
 * `auto` - Automatic type deduction.
 * `null` - Null literal.
 * `true` - Boolean literal.

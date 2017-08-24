@@ -36,8 +36,9 @@ Comment starts with `/*` and ends with `*/`. Anything between is taken as a comm
                     not a comment
 ```
 
-## Documentation comment
-SUPPORT???
+## (WIP) Documentation comment
+
+Special type of comment which can contains additional information about declared function or type.
 
 # Identifier
 Any sequence of characters which match following rules is an identifier.
@@ -73,8 +74,7 @@ A string literal is a sequence of characters surrounded by double quote `"` (`U+
 Within character or string literal an escape sequence can be used. It's handy in cases when required character cannot be specified directly like single or double quote.
 
 1) Special characters prefixed by backslash `\` (`U+005C`) character. `\0` (null character), `\\` (backslash), `\t` (horizontal tab), `\n` (line feed), `\r` (carriage return), `\"` (double quote) and `\'` (single quote).
-2) ASCII character as `\xnn` where `nn` are exactly two hexadecimal digits of the ASCII character.
-3) UNICODE codepoint value as `\u{n}` where `n` is hexadecimal number of the codepoint.
+2) UNICODE codepoint value as `\un` where `n` is hexadecimal number of the codepoint. The number must be a value in range supported by UTF-8 encoding (`U+0000` - `U+10FFFF`).
 
 # Punctuator
 Sequence of characters with special meaning. Any character not mentioned here means invalid source code. The lexer always try to extract character if is possible to create a token. So for `&&` it create a `&&` token instead of two `&` tokens.
@@ -86,8 +86,6 @@ Sequence of characters with special meaning. Any character not mentioned here me
 * `{`
 * `}`
 * `.`
-* `&`
-* `&=`
 * `&&`
 * `&&=`
 * `*`
@@ -106,18 +104,10 @@ Sequence of characters with special meaning. Any character not mentioned here me
 * `%`
 * `%=`
 * `<`
-* `<<`
 * `<=`
-* `<<=`
 * `>`
-* `>>`
 * `>=`
-* `>==`
-* `^`
-* `^=`
-* `|`
 * `||`
-* `|=`
 * `||=`
 * `?`
 * `:`
