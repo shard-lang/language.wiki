@@ -5,7 +5,8 @@ The first step in processing Shard language source file is lexical analysis. It 
 The Shard supports only 7bit ASCII or UTF-8 encoded source file without BOM (Byte Order Marks). Other encodings are not supported.
 
 # End of File
-Lexer ends processing source code when one of following condition is met:
+
+The lexer ends processing source code when one of following condition is met:
  1. Physical end of source file.
  2. `U+0000` character is found.
 
@@ -15,14 +16,14 @@ End of line can be a sequence of one or two characters in order to support EOL m
  2. `U+000D U+000A` (Windows)
 
 # Whitespace
-Whitespace is a sequence of characters used for other tokens separation (not necessary). They are not important for higher layers so they don't generate a token.
+Whitespace is a sequence of characters used for other tokens separation (not necessary). They are probably not important for higher layers so a token is not generated for those characters.
 
 Any sequence of following characters is a whitespace:
  1. `U+0020` (space)
  2. `U+0009` (horizontal tab)
 
 # Comment
-There are two types of comments: line and block. They are same as in C++ and don't generate a token.
+There are two types of comments: line and block.
 
 ## Line comment
 Line comment starts with `//` sequence and anything following this sequence is ignored until [End of Line](#end-of-line) is found.
@@ -49,7 +50,6 @@ Literals are special tokens which represents a immutable value.
 ## Number literal
 
 Sequence of characters which can represent a number.
-
  1. Starts with numberic character (`0` - `9`)
  2. Contains alphanumeric character (`a` - `z`, `A` - `Z`, `0` - `9`).
 
