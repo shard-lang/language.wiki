@@ -76,42 +76,6 @@ Within character or string literal an escape sequence can be used. It's handy in
 1) Special characters prefixed by backslash `\` (`U+005C`) character. `\0` (null character), `\\` (backslash), `\t` (horizontal tab), `\n` (line feed), `\r` (carriage return), `\"` (double quote) and `\'` (single quote).
 2) UNICODE codepoint value as `\un` where `n` is hexadecimal number of the codepoint. The number must be a value in range supported by UTF-8 encoding (`U+0000` - `U+10FFFF`).
 
-# Punctuator
-Sequence of characters with special meaning. Any character not mentioned here means invalid source code. The lexer always try to extract character if is possible to create a token. So for `&&` it create a `&&` token instead of two `&` tokens.
+# Others
 
-* `[`
-* `]`
-* `(`
-* `)`
-* `{`
-* `}`
-* `.`
-* `&&`
-* `&&=`
-* `*`
-* `*=`
-* `+`
-* `++`
-* `+=`
-* `-`
-* `--`
-* `-=`
-* `~`
-* `!`
-* `!=`
-* `/`
-* `/=`
-* `%`
-* `%=`
-* `<`
-* `<=`
-* `>`
-* `>=`
-* `||`
-* `||=`
-* `?`
-* `:`
-* `;`
-* `=`
-* `==`
-* `,`
+Other tokens have no special meaning in view of the tokenizer but might have in view of tokenizer user. The result token is one printable charater long.
