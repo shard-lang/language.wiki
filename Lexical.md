@@ -36,16 +36,14 @@ Comment starts with `/*` and ends with `*/`. Anything between is taken as a comm
                     not a comment
 ```
 
-## (WIP) Documentation comment
-
-Special type of comment which can contains additional information about declared function or type.
-
 # Identifier
+
 Any sequence of characters which match following rules is an identifier.
  1. Starts with alpha character (`a` - `z`, `A` - `Z`) or `_`.
  2. Contains alphanumeric character (`a` - `z`, `A` - `Z`, `0` - `9`) or `_`.
 
 # Literal
+
 Literals are special tokens which represents a immutable value.
 
 ## Number literal
