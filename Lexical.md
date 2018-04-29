@@ -48,18 +48,12 @@ Any sequence of characters which match following rules is an identifier.
 # Literal
 Literals are special tokens which represents a immutable value.
 
-## Integer literal
+## Number literal
 
-Sequence of characters which can represent a integer number. All leading `0` after optional prefix are ignored. At least one character after prefix must be present.
+Sequence of characters which can represent a number.
 
-1) Decimal integer literal. Allowed characters `0` - `9`.
-2) `0b` - Binary integer literal. Only `0` and `1` are allowed.
-3) `0o` - Octal integer literal. Allowed characters `0` - `7`.
-4) `0x` - Hexadecimal integer literal. Allowed characters `0` - `9`, `A` - `F` and `a` - `f`.
-
-## Floating point literal
-
-Sequence of characters which can represent a floating point number. It musts starts with a sequence of decimal digits (`0` - `9`) followed by comma (`.`) and then another sequence of decimal digits (`0` - `9`). Can be followed by `e` or `E` and another sequence of decimal digits (`0` - `9`) optionaly prefixed by sign character (`+` or `-`).
+ 1. Starts with numberic character (`0` - `9`)
+ 2. Contains alphanumeric character (`a` - `z`, `A` - `Z`, `0` - `9`).
 
 ## Character literal
 
