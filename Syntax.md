@@ -1,12 +1,7 @@
 
 # Literals
+
 Literals are special immutable values. Any operation which might change the literal value means an error (e.g. `5++`).
-
-## Integer literal
-
-Literal represented by number literal lexical element. The only allowed characters are digits (`0` - `9`).
-
-Implicitly convertible to `Int` type and type deduction yields `Int` type.
 
 # Expressions
 
