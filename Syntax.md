@@ -124,3 +124,22 @@ access_specifier:
   'public'
   'private'
 ```
+
+# Module imports
+
+## Use statement
+
+Special statement which can only be used in global scope of source file. It imports specified module to current context.
+
+```
+use_statements:
+  use_statement
+  use_statement use_statements
+
+use_statement:
+  'use' module_name ';'
+
+module_name:
+  identifier
+  identifier '.' module_name
+```
