@@ -7,11 +7,23 @@ The intermediate representation (IR) is necessary to support language extensibil
 
 The IR can be designed for stack or register based processors. The main difference is the stack based using stack for computation so for adding two values it must move two values on top of stack and then call add operation and result is stored on stack top. The register based are using a set of registers for computation where values are moved to registers and then operation uses specified registers to perform an operation.
 
-The IR is based on LLVM IR and uses SSA form. There is no registers or stack just values which can be later allocated to registers or stack (by interpreter or compiler). Full SSA form is not used because expressing something in SSA form can be hard. Simplifications can be done using `alloca` and `store` instructions where `store` doesn't create new value but modifies a value at allocated address. Thank to this there is no need for Phi instruction (which is harder to understand).
+The IR is based on LLVM IR and uses SSA form. There is no registers or stack just values which can be later allocated to registers or stack (by interpreter or compiler). Full SSA form is not used because expressing something in SSA form can be hard. Simplifications can be done using `alloc` and `store` instructions where `store` doesn't create new value but modifies a value at allocated address. Thank to this there is no need for Phi instruction (which is harder to understand).
 
 # Types
 
-There are two kinds of types: primitive and aggregate. Primitive types are integer, floating point and pointer types and aggregate are other types like structs. Currently only supported integer types are: `int1`, `int8`, `int16`, `int32`, `int64`, `uint8`, `uint16`, `uint32`, `uint64` and float types: `float32` and `float64`. Pointer types are just other types with added star `*` (e.g. `int8*`).
+There are two kinds of types: fundamental and aggregate.
+
+## Fundamental
+
+Fundamental types are integer, floating point and pointer types and aggregate are other types like structs. Currently only supported integer types are: `int1`, `int8`, `int16`, `int32`, `int64` and float types: `float32` and `float64`.
+
+## Pointers
+
+Pointer types are designed for storing other value address, some place in system memory. Always points to value with specified type and is recognized by star `*` suffix (e.g. `int8*`). Can be chained to more levels like `int8***`. The `0` address aka null pointer is considered as invalid address and should not be used for storing and loading value from it.
+
+## Structures
+
+Structures are aggregates of fundamental, pointers or other aggregate types.
 
 # Blocks
 
@@ -56,19 +68,19 @@ Define a function with return type `<type>` or `void` with parameters `<types...
 
 `<result> = alloc <type> [, <number = 1>]`
 
-Allocate memory for local variable defined by size of `<type>` multiplied by `<number>` (default to `1` if not present) and return it's address. The allocated memory is automatically released after scope exit. Do not use for allocation of big objects since in most cases memory is allocated on stack with limited size.
+Allocate memory for local variable defined by size of `<type>` multiplied by `<number>` (default to `1` if not present) and return it's address. The allocated memory is automatically released after scope exit. Do not use for allocation of big objects since in most cases memory is allocated on stack with limited size. It's guaranteed the result value is not null address.
 
 ## Store
 
 `store <type> <addr>, <value> [, <index = 0> ]`
 
-Store a value `<value>` of type `<type>` at given address `<addr>`. As mentioned before, values are immutable, but this function doesn't alter values (in IR point of view) it just store value at some address in memory.
+Store a value `<value>` of type `<type>` at given address `<addr>`. As mentioned before, values are immutable, but this function doesn't alter values (in IR point of view) it just store value at some address in memory. Store to null address or accessing index outside of allocation range is undefined behaviour.
 
 ## Load
 
 `<result> = load <type> <addr> [, <index = 0> ]`
 
-Loads value of `<type>` from address `<addr>` to `<result>` variable. If `<addr>` is memory of array, the `<index>` can be specified and it's used as offset to address as `<index> * size of <type>`.
+Loads value of `<type>` from address `<addr>` to `<result>` variable. If `<addr>` is memory of array, the `<index>` can be specified and it's used as offset to address as `<index> * size of <type>`. Load to null address or accessing index outside of allocation range is undefined behaviour.
 
 ## Add
 
@@ -136,8 +148,8 @@ Perform bitwise *xor* (exclusive or) operation with values `<value1>` and `<valu
 ## Branch
 
 ```
-br <cond>, label <iftrue>, label <iffalse>
-br label <dest>
+branch <cond>, label <iftrue>, label <iffalse>
+branch <dest>
 ```
 
 Perform branch or jump to specified label. The conditional branch chooses destination label by condition value so if `<cond>` is `true` the control flow jumps to `<iftrue>` label, otherwise to `<iffalse>`. The unconditional jump (the second form) is just a simple jump where the control flow jumps to `<dest>` label.
@@ -145,11 +157,11 @@ Perform branch or jump to specified label. The conditional branch chooses destin
 ## Call
 
 ```
-[ <result> = ] call <type>(<types...>) <name> (<args...>)
+<result> = call <type>(<types...>) <name> (<args...>)
 call void(<types...>) <name> (<args...>)
 ```
 
-Transfer control flow to called function.
+Transfer control flow to called function. There are two types of call: with and without return value. The only difference is in return type specification and returned value. The call instruction is specified by return type `type` (or `void`) and parameter types `<types...>`. This call signature is used to select proper version of the function which name can be overloaded. Calling function which doesn't exists (name or signature mismatch) the behaviour is implementation defined but recommended behaviour is an error.
 
 ## Return
 
@@ -260,7 +272,7 @@ A list of snippets representing common structures in source code.
 
 ## Condition
 
-Conditions are just conditional `branch` instructions with uses `bool` value with can be obtained by using `cmp` instruction.
+Conditions are just conditional `branch` instructions with uses `int1` value with can be obtained by using `cmp` instruction.
 
 ```
 @snippet = function void() {
@@ -359,8 +371,77 @@ Conditions are just conditional `branch` instructions with uses `bool` value wit
 }
 ```
 
+## Structures
+
 # Binary representation
 
 This section describes how the IR is stored in binary form which produces smaller files (than text representation) and are much simpler to load.
 
-...
+## Types
+
+Almost all instructions uses a type as attribute it needs to be encoded.
+
+| Type      | Encoding            | Size      |
+| --------- | ------------------- | --------- |
+| `int1`    | `0x01`              | 1 byte    |
+| `int8`    | `0x02`              | 1 byte    |
+| `int16`   | `0x03`              | 1 byte    |
+| `int32`   | `0x04`              | 1 byte    |
+| `int64`   | `0x05`              | 1 byte    |
+| `float32` | `0x06`              | 1 byte    |
+| `float64` | `0x07`              | 1 byte    |
+| pointer   | `0xE0` + `<type>`   | 1+N bytes |
+| `struct`  | `0xF0` + `<index>`  | 1+2 bytes |
+
+The fundamental types takes only one byte to encode but pointer type and struct type can take more. The pointer takes one byte + other type (even recursive). The struct is one byte and then 2 bytes for index to structure table (maximum 65535 structures).
+
+## Structures
+
+In order to save space the structures must be declared in separate part and they are then referenced by index number. The structures are stored in table which begins with two bytes of table size (max 65535 structures) followed by structure descriptions.
+
+TODO
+
+## Instructions
+
+Each instruction is encoded by few bytes where the first byte defines instruction type or it's alternative. In following table all instructions are described how are encoded. The placeholder `<type>` represents type encoding (see **Types**), `<result>` represents index of result value (2 bytes), `<value>` represents index of argument value (2 bytes), `<constant>` represents constant value encoded directly into instruction and it's size depends on instruction type (4 bytes for `int32`, ...), `<label>` is label index in current function, `<types...>` are a list of types which begins with one byte for list size (max. 256 types) followed by types and `<name>` is placeholder for string which begins with one byte for string length (256 max. length).
+
+| Instruction | Encoding                                                   | Size            |
+| ----------- | ---------------------------------------------------------- | --------------- |
+| `alloc`     | `0x00` + `<type>` + `<result>`                             | 1+N+2 bytes     |
+| `alloc`     | `0x01` + `<type>` + `<index>` + `<result>`                 | 1+N+4+2 bytes   |
+| `store`     | `0x10` + `<type>` + `<address>` + `<value>`                | 1+N+2+2 bytes   |
+| `store`     | `0x11` + `<type>` + `<address>` + `<constant>`             | 1+N+2+M bytes   |
+| `store`     | `0x12` + `<type>` + `<address>` + `<value>` + `<index>`    | 1+N+2+2+4 bytes |
+| `store`     | `0x13` + `<type>` + `<address>` + `<constant>` + `<index>` | 1+N+2+M+4 bytes |
+| `load`      | `0x20` + `<type>` + `<address>` + `<result>`               | 1+N+2+2 bytes   |
+| `load`      | `0x21` + `<type>` + `<address>` + `<result>` + `<index>`   | 1+N+2+2+4 bytes |
+| `add`       | `0x30` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `add`       | `0x31` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `sub`       | `0x40` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `sub`       | `0x41` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `sub`       | `0x42` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
+| `mul`       | `0x50` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `mul`       | `0x51` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `div`       | `0x60` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `div`       | `0x61` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `div`       | `0x62` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
+| `rem`       | `0x70` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `rem`       | `0x71` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `rem`       | `0x72` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
+| `cmp`       | `0x80` + `<op>` + `<type>` + `<value1>` + `<value2>`       | 1+1+N+2+2 bytes |
+| `cmp`       | `0x81` + `<op>` + `<type>` + `<value1>` + `<constant>`     | 1+1+N+2+M bytes |
+| `and`       | `0x90` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `and`       | `0x91` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `and`       | `0x92` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
+| `or`        | `0xA0` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `or`        | `0xA1` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `or`        | `0xA2` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
+| `xor`       | `0xB0` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
+| `xor`       | `0xB1` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
+| `xor`       | `0xB2` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
+| `branch`    | `0xC0` + `<label>`                                         | 1+2 bytes       |
+| `branch`    | `0xC1` + `<value>` + `<label1>` + `<label2>`               | 1+2+2+2 bytes   |
+| `call`      | `0xD0` + `<types...>` + `<name>`                           | 1+N+M bytes     |
+| `call`      | `0xD1` + `<type>` + `<types...>` + `<name>`                | 1+N+M+K bytes   |
+| `return`    | `0xE0`                                                     | 1 bytes         |
+| `return`    | `0xE1` + `<type>` + `<value>`                              | 1+N+2 bytes     |
