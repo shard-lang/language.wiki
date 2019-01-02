@@ -373,6 +373,8 @@ Conditions are just conditional `branch` instructions with uses `int1` value wit
 
 ## Structures
 
+TODO
+
 # Binary representation
 
 This section describes how the IR is stored in binary form which produces smaller files (than text representation) and are much simpler to load.
@@ -405,43 +407,73 @@ TODO
 
 Each instruction is encoded by few bytes where the first byte defines instruction type or it's alternative. In following table all instructions are described how are encoded. The placeholder `<type>` represents type encoding (see **Types**), `<result>` represents index of result value (2 bytes), `<value>` represents index of argument value (2 bytes), `<constant>` represents constant value encoded directly into instruction and it's size depends on instruction type (4 bytes for `int32`, ...), `<label>` is label index in current function, `<types...>` are a list of types which begins with one byte for list size (max. 256 types) followed by types and `<name>` is placeholder for string which begins with one byte for string length (256 max. length).
 
-| Instruction | Encoding                                                   | Size            |
-| ----------- | ---------------------------------------------------------- | --------------- |
-| `alloc`     | `0x00` + `<type>` + `<result>`                             | 1+N+2 bytes     |
-| `alloc`     | `0x01` + `<type>` + `<index>` + `<result>`                 | 1+N+4+2 bytes   |
-| `store`     | `0x10` + `<type>` + `<address>` + `<value>`                | 1+N+2+2 bytes   |
-| `store`     | `0x11` + `<type>` + `<address>` + `<constant>`             | 1+N+2+M bytes   |
-| `store`     | `0x12` + `<type>` + `<address>` + `<value>` + `<index>`    | 1+N+2+2+4 bytes |
-| `store`     | `0x13` + `<type>` + `<address>` + `<constant>` + `<index>` | 1+N+2+M+4 bytes |
-| `load`      | `0x20` + `<type>` + `<address>` + `<result>`               | 1+N+2+2 bytes   |
-| `load`      | `0x21` + `<type>` + `<address>` + `<result>` + `<index>`   | 1+N+2+2+4 bytes |
-| `add`       | `0x30` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `add`       | `0x31` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `sub`       | `0x40` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `sub`       | `0x41` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `sub`       | `0x42` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
-| `mul`       | `0x50` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `mul`       | `0x51` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `div`       | `0x60` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `div`       | `0x61` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `div`       | `0x62` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
-| `rem`       | `0x70` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `rem`       | `0x71` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `rem`       | `0x72` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
-| `cmp`       | `0x80` + `<op>` + `<type>` + `<value1>` + `<value2>`       | 1+1+N+2+2 bytes |
-| `cmp`       | `0x81` + `<op>` + `<type>` + `<value1>` + `<constant>`     | 1+1+N+2+M bytes |
-| `and`       | `0x90` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `and`       | `0x91` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `and`       | `0x92` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
-| `or`        | `0xA0` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `or`        | `0xA1` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `or`        | `0xA2` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
-| `xor`       | `0xB0` + `<type>` + `<value1>` + `<value2>`                | 1+N+2+2 bytes   |
-| `xor`       | `0xB1` + `<type>` + `<value1>` + `<constant>`              | 1+N+2+M bytes   |
-| `xor`       | `0xB2` + `<type>` + `<constant>` + `<value2>`              | 1+N+M+2 bytes   |
-| `branch`    | `0xC0` + `<label>`                                         | 1+2 bytes       |
-| `branch`    | `0xC1` + `<value>` + `<label1>` + `<label2>`               | 1+2+2+2 bytes   |
-| `call`      | `0xD0` + `<types...>` + `<name>`                           | 1+N+M bytes     |
-| `call`      | `0xD1` + `<type>` + `<types...>` + `<name>`                | 1+N+M+K bytes   |
-| `return`    | `0xE0`                                                     | 1 bytes         |
-| `return`    | `0xE1` + `<type>` + `<value>`                              | 1+N+2 bytes     |
+| Instruction | Encoding                                                            | Size              |
+| ----------- | ------------------------------------------------------------------- | ----------------- |
+| `alloc`     | `0x00` + `<type>` + `<result>`                                      | 1+N+2 bytes       |
+| `alloc`     | `0x01` + `<type>` + `<index>` + `<result>`                          | 1+N+4+2 bytes     |
+| `store`     | `0x10` + `<type>` + `<address>` + `<value>`                         | 1+N+2+2 bytes     |
+| `store`     | `0x11` + `<type>` + `<address>` + `<constant>`                      | 1+N+2+M bytes     |
+| `store`     | `0x12` + `<type>` + `<address>` + `<value>` + `<index>`             | 1+N+2+2+4 bytes   |
+| `store`     | `0x13` + `<type>` + `<address>` + `<constant>` + `<index>`          | 1+N+2+M+4 bytes   |
+| `load`      | `0x20` + `<type>` + `<address>` + `<result>`                        | 1+N+2+2 bytes     |
+| `load`      | `0x21` + `<type>` + `<address>` + `<result>` + `<index>`            | 1+N+2+2+4 bytes   |
+| `add`       | `0x30` + `<type>` + `<value1>` + `<value2>` + `<result>`            | 1+N+2+2+2 bytes   |
+| `add`       | `0x31` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `sub`       | `0x40` + `<type>` + `<value1>` + `<value2>`  + `<result>`           | 1+N+2+2+2 bytes   |
+| `sub`       | `0x41` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `sub`       | `0x42` + `<type>` + `<constant>` + `<value2>` + `<result>`          | 1+N+M+2+2 bytes   |
+| `mul`       | `0x50` + `<type>` + `<value1>` + `<value2>` + `<result>`            | 1+N+2+2+2 bytes   |
+| `mul`       | `0x51` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `div`       | `0x60` + `<type>` + `<value1>` + `<value2>` + `<result>`            | 1+N+2+2+2 bytes   |
+| `div`       | `0x61` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `div`       | `0x62` + `<type>` + `<constant>` + `<value2>` + `<result>`          | 1+N+M+2+2 bytes   |
+| `rem`       | `0x70` + `<type>` + `<value1>` + `<value2>` + `<result>`            | 1+N+2+2+2 bytes   |
+| `rem`       | `0x71` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `rem`       | `0x72` + `<type>` + `<constant>` + `<value2>` + `<result>`          | 1+N+M+2+2 bytes   |
+| `cmp`       | `0x80` + `<op>` + `<type>` + `<value1>` + `<value2>` + `<result>`   | 1+1+N+2+2+2 bytes |
+| `cmp`       | `0x81` + `<op>` + `<type>` + `<value1>` + `<constant>` + `<result>` | 1+1+N+2+M+2 bytes |
+| `and`       | `0x90` + `<type>` + `<value1>` + `<value2>` + `<result>`            | 1+N+2+2+2 bytes   |
+| `and`       | `0x91` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `and`       | `0x92` + `<type>` + `<constant>` + `<value2>` + `<result>`          | 1+N+M+2+2 bytes   |
+| `or`        | `0xA0` + `<type>` + `<value1>` + `<value2>`  + `<result>`           | 1+N+2+2+2 bytes   |
+| `or`        | `0xA1` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `or`        | `0xA2` + `<type>` + `<constant>` + `<value2>` + `<result>`          | 1+N+M+2+2 bytes   |
+| `xor`       | `0xB0` + `<type>` + `<value1>` + `<value2>` + `<result>`            | 1+N+2+2+2 bytes   |
+| `xor`       | `0xB1` + `<type>` + `<value1>` + `<constant>` + `<result>`          | 1+N+2+M+2 bytes   |
+| `xor`       | `0xB2` + `<type>` + `<constant>` + `<value2>` + `<result>`          | 1+N+M+2+2 bytes   |
+| `branch`    | `0xC0` + `<label>`                                                  | 1+2 bytes         |
+| `branch`    | `0xC1` + `<value>` + `<label1>` + `<label2>`                        | 1+2+2+2 bytes     |
+| `call`      | `0xD0` + `<types...>` + `<name>`                                    | 1+N+M bytes       |
+| `call`      | `0xD1` + `<type>` + `<types...>` + `<name>` + `<result>`            | 1+N+M+K+2 bytes   |
+| `return`    | `0xE0`                                                              | 1 bytes           |
+| `return`    | `0xE1` + `<type>` + `<value>`                                       | 1+N+2 bytes       |
+
+## Blocks
+
+The main building block of the function are blocks which contain instructions.
+
+| Type         | Size      | Description                      |
+| ------------ | --------- | -------------------------------- |
+| instructions | 2+N bytes | list of instructions             |
+
+## Functions
+
+The functions are containers for blocks and instructions. Each function starts with it's name (might not be unique in the module), followed by return type (`0x00` for `void`) and list of argument types. The last part of the function is a list blocks.
+
+| Type      | Size      | Description                      |
+| --------- | --------- | -------------------------------- |
+| string    | 2+N bytes | 16-bit size + characters         |
+| type      | N bytes   | type encoding, `0x00` for `void` |
+| types     | 2+N bytes | list of types for arguments      |
+| blocks    | 2+N bytes | list of blocks                   |
+
+## Module
+
+One binary file represent a single module. It's the main structure with is used for serialize and deserialize. It's guarded by binary guard in form of 4 bytes of string `SHRD` followed by 2 bytes encoding module format version: 1. byte for major and 2. byte for minor version. The next part is for structures definitions. Each structure used in the code must be defined before so it can be referenced in the code by index. The last part is a list of functions defined in the module. Module can contain multiple functions with same name but must have different argument types (function overloading).
+
+| Type       | Size      | Description                         |
+| ---------- | --------- | ----------------------------------- |
+| guard      | 4 bytes   | `SHRD`                              |
+| version    | 2 bytes   | 2 bytes for major and minor version |
+| structures | 2+N bytes | list of structures                  |
+| functions  | 2+N bytes | list of functions                   |
